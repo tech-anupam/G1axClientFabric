@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/logo.png" width="120" alt="G1ax Client logo" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/9689ac3941bdc49019b153ec9b7fa17b8284ad2c_350.webp" width="120" alt="G1ax Client logo" />
 
 # G1ax Client
 
@@ -23,7 +23,7 @@
 
 <br/>
 
-<img src=".github/assets/mod-menu.png" width="85%" alt="G1ax Client mod menu — modern floating window with module cards, category rail and live search" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/9148984de7f01dcdab6216ef7ae8f628a9702a66.png" width="85%" alt="G1ax Client mod menu — modern floating window with module cards, category rail and live search" />
 
 <br/><br/>
 
@@ -121,19 +121,19 @@ All widgets are toggleable from the **Widgets** tab and freely draggable in the 
 <div align="center">
 
 ### Main Menu — clean, centered, ambient particles
-<img src=".github/assets/main-menu.png" width="80%" alt="G1ax Client custom main menu with centered wordmark and flat modern buttons" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/2cdb96d2ee06a35b5b08ac42b55da6b8911a5456.png" width="80%" alt="G1ax Client custom main menu with centered wordmark and flat modern buttons" />
 
 ### Mod Menu — floating window over the blurred game
-<img src=".github/assets/mod-menu.png" width="80%" alt="G1ax Client mod menu with category rail, live search and module cards with switches" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/9148984de7f01dcdab6216ef7ae8f628a9702a66.png" width="80%" alt="G1ax Client mod menu with category rail, live search and module cards with switches" />
 
 ### Widgets Tab — one grid for every HUD element
-<img src=".github/assets/widgets-tab.png" width="80%" alt="G1ax Client widgets tab with toggle cards and Edit Layout button" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/069f8706e4fec6ecde2f3bac961d47d11e0ff5f8.png" width="80%" alt="G1ax Client widgets tab with toggle cards and Edit Layout button" />
 
 ### HUD Editor — drag anything, anywhere
-<img src=".github/assets/hud-editor.png" width="80%" alt="G1ax Client HUD editor with free drag-and-drop widget canvas" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/0bd9237f3959230bd6e13c3fe3e519e116cfdabe.png" width="80%" alt="G1ax Client HUD editor with free drag-and-drop widget canvas" />
 
 ### Restyled loading & transition screens
-<img src=".github/assets/loading-terrain.png" width="49%" alt="G1ax Client custom Loading Terrain screen with crisp TTF text" /> <img src=".github/assets/quit-screen.png" width="49%" alt="G1ax Client custom quit confirmation screen" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/e185e033eca871950d1e2387086e7a023b903b52.png" width="49%" alt="G1ax Client custom Loading Terrain screen with crisp TTF text" /> <img src="https://cdn.modrinth.com/data/Zq68rafb/images/6af7b19be1e3ad46cc2993f7b50931a855b7dc50.png" width="49%" alt="G1ax Client custom quit confirmation screen" />
 
 </div>
 
@@ -150,66 +150,6 @@ All widgets are toggleable from the **Widgets** tab and freely draggable in the 
 5. In a world, press <kbd>`</kbd> **(grave / tilde key)** to open the mod menu.
 
 > 💡 G1ax Client is **fully client-side** — it works in singleplayer and on any server, and plays nicely alongside your other Fabric mods (Sodium, etc.).
-
----
-
-## 🛠️ Building from Source
-
-```bash
-git clone https://github.com/tech-anupam/G1axClientSideMod.git
-cd G1axClientSideMod
-./gradlew build        # Windows: gradlew.bat build
-```
-
-The built jar lands in `build/libs/`.
-
-| Toolchain | Version |
-|---|---|
-| Java | 21 |
-| Gradle | 9.6.1 (wrapper included) |
-| Fabric Loom | 1.17.x |
-| Mappings | Yarn `1.21.11+build.6` |
-
----
-
-## 🏗️ Architecture
-
-G1ax Client is built as a **service kernel**, not a pile of static managers:
-
-```
-G1axClient (entrypoint)
- └─ G1ax.boot() ──────────────── crash-guarded ServiceRegistry
-     ├─ EventBus                 annotation-based, prioritized events
-     ├─ ConfigManager            atomic JSON profiles + corruption quarantine
-     ├─ ThemeManager             color system & theming
-     ├─ AnimationEngine          eased, time-based animation values
-     ├─ Renderer                 SDF rounded rects, shadows, glows, true pills
-     ├─ FontManager              Inter TTF baked at framebuffer resolution
-     ├─ ModuleManager            modules, settings, keybinds
-     ├─ HudManager               widget registry + positions
-     ├─ GuiService               ClickGui / HUD editor lifecycle
-     └─ FabricBridge             the only seam into Fabric/Mixin land
-```
-
-- **Custom render engine** — rounded/shadow/glow shapes are 9-sliced from runtime-generated SDF alpha masks and tinted at draw time. No shipped textures, no scaling artifacts.
-- **Framebuffer-resolution text** — fonts are rasterized at `logical px × GUI scale` and drawn under an inverse-scale matrix. This is why the UI looks like a web app, not a Minecraft screen.
-- **Minimal mixin surface** — game hooks go through a single `GameHooks` seam, keeping mixins thin and update-friendly.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] 🔔 Toast notification system
-- [ ] ⌨️ Command system (`.commands` in chat)
-- [ ] 🏷️ Nametags module
-- [ ] 🎯 Hit Color module
-- [ ] 🎞️ Motion Blur module
-- [ ] 📐 Per-widget settings (scale, color)
-- [ ] 🧭 More HUD widgets & themes
-
-Have an idea? [Open a feature request](../../issues/new?template=feature_request.yml)!
-
----
 
 ## ❓ FAQ
 
