@@ -1,0 +1,40 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.akatriggered.g1ax.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "ConnectScreenMixin",
+    "EntityCullMixin",
+    "GammaMixin",
+    "KeyboardHookMixin",
+    "LevelLoadingMixin",
+    "LowFireMixin",
+    "MessageScreenMixin",
+    "MouseHookMixin",
+    "NametagMixin",
+    "PacketHookMixin",
+    "PacketTimingMixin",
+    "ParticleLimitMixin",
+    "PingMixin",
+    "ScoreboardMixin",
+    "ScreenBackdropMixin",
+    "ScreenHookMixin",
+    "SplashOverlayMixin",
+    "StatusEffectOverlayMixin",
+    "StatusEffectToastMixin",
+    "TabListMixin",
+    "TelemetryMixin",
+    "TitleScreenMixin",
+    "TutorialMixin",
+    "WeatherMixin",
+    "WindowTitleMixin",
+    "WorldTimeMixin",
+    "ZoomMixin",
+    "ZoomSensitivityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "g1axclientsidemod",
+  "version": "${version}",
+  "name": "G1ax Client",
+  "description": "A premium, original client framework for Minecraft with a modern desktop-style UI, modular feature system, and a custom render engine.",
+  "authors": [
+    {
+      "name": "akatriggered",
+      "contact": {
+        "homepage": "https://anupambuilds.store",
+        "sources": "https://github.com/tech-anupam"
+      }
+    }
+  ],
+  "contact": {
+    "homepage": "https://anupambuilds.store",
+    "sources": "https://github.com/tech-anupam",
+    "modrinth": "https://modrinth.com/user/tech.anupam"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/g1axclientsidemod/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.akatriggered.g1ax.G1axClient"
+    ]
+  },
+  "mixins": [
+    "g1axclientsidemod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "tiptapshow",
+ "title": "TipTapShow",
+ "summary": "A mod for Fabric to show your keystrokes ingame",
+ "downloads": 259847,
+ "followers": 112,
+ "categories": [
+  "game-mechanics"
+ ],
+ "client_side": "required",
+ "server_side": "unsupported",
+ "gallery_count": 3,
+ "gallery_titles": [
+  "Display with custom colors",
+  "Display when using a key",
+  "The default display"
+ ],
+ "body": "### What even is this?\nI'm glad you asked. TipTapShow is a keystrokes mod but for newer versions of Minecraft/Fabric.\n\n### Requirements\nThis mod *needs* Fabric API, please install it.\nIt also works very well with [ModMenu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config), you can edit the config without Cloth Config but I wouldn't recommend it.\n\n### I hate the colors.\nWell, good thing you can change all that in the config! Don't believe me? Check the [gallery](https://modrinth.com/mod/tiptapshow/gallery)!\n\n### Found a bug or want to suggest a feature?\nPlease head over to the [Github](https://github.com/Spyxar/TipTapShow/issues) and make an issue.\n\n### The mod no work!!\nDo you have Fabric API installed? No? Go get it.\nIf you have read the Requirements bit above and you have the Fabric API but it still doesn't work, please head to the [Discord](https://discord.com/invite/EPFcHVjK8p) or to the [Github](https://github.com/Spyxar/TipTapShow/issues)"
+}

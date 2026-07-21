@@ -1,0 +1,29 @@
+name: ✨ Feature Request
+description: Suggest a module, widget, or improvement for G1ax Client
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of feature?
+      options:
+        - New module
+        - New HUD widget
+        - UI / theme improvement
+        - Performance improvement
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the feature
+      description: What should it do, and why would it make G1ax Client better?
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference (optional)
+      description: A client/mod that has something similar, or a mockup/screenshot of the idea. (G1ax is 100% original code — references are for the concept only.)

@@ -1,0 +1,19 @@
+{
+ "slug": "keystrokes",
+ "title": "Canelex Keystrokes Revamp",
+ "summary": "A revamp of the original Keystrokes mod from Canelex",
+ "downloads": 432475,
+ "followers": 33,
+ "categories": [
+  "utility"
+ ],
+ "client_side": "required",
+ "server_side": "unsupported",
+ "gallery_count": 3,
+ "gallery_titles": [
+  "Keystrokes",
+  "Keystrokes in Edit HUD GUI",
+  "Keystrokes Config GUI"
+ ],
+ "body": "# Canelex Keystrokes Revamp\n\n<img src=\"https://wsrv.nl/?url=https%3A%2F%2Fpolyfrost.org%2Fimg%2Fcompact_vector.svg&n=-1&w=1000\" width=56 /> ![Dev Workflow Status](https://img.shields.io/github/v/release/Polyfrost/Canelex-KeyStrokes-Revamp.svg?style=for-the-badge&color=1452cc&label=release)\n\n### A remake of the original Keystrokes mod by Canelex.\n\nAllows customizing:\n- Scale\n- Mouse Keystrokes\n- Jump Keystrokes\n- Arrow Keystrokes\n- Pressed / Unpressed Background Color\n- Pressed / Unpressed Text Color\n- Fading Time\n- Shadow\n- Show in Chat\n- Show in GUIs\n- Show in F3"
+}
