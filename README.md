@@ -160,7 +160,7 @@ Most Minecraft clients fall into two camps: heavy closed launchers, or open mods
 
 | Action | Default |
 |---------|---------|
-| Open G1ax Menu | <kbd>`</kbd> |
+| Open G1ax Menu | <kbd>DELETE</kbd> |
 
 > Every module supports its own customizable keybind. The main menu key is fully rebindable in Options → Controls → Key Binds under **G1ax Client**.
 
