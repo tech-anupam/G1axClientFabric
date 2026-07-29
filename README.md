@@ -166,7 +166,7 @@ Module keybinds can be configured from **Options → Controls → Key Binds**.
 
 ### HUD Editor
 
-<img src="https://cdn.modrinth.com/data/Zq68rafb/images/3d93708bb87fc60ca4c6ee1caae2fcd1b9d4f2bd.png" width="80%" alt="G1ax Client HUD Editor" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/0bd9237f3959230bd6e13c3fe3e519e116cfdabe.png" width="80%" alt="G1ax Client HUD Editor" />
 
 </div>
 
