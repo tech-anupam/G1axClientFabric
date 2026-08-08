@@ -188,7 +188,7 @@ Most Minecraft clients rely on dated pixelated interfaces or heavy closed launch
 
 # Modules
 
-> **Open Menu:** <kbd>`</kbd> *(configurable in Controls → Key Binds)*
+> **Open Menu:** <kbd>DELETE</kbd> *(configurable in Controls → Key Binds)*
 
 <details open>
 <summary><b>Combat</b></summary>
@@ -275,11 +275,8 @@ Most Minecraft clients rely on dated pixelated interfaces or heavy closed launch
 
 | Action | Default |
 |---------|---------|
-| Open G1ax Menu | <kbd>`</kbd> |
+| Open G1ax Menu | <kbd>DELETE</kbd> |
 | Zoom | <kbd>C</kbd> |
-| Freelook | <kbd>V</kbd> |
-| Toggle Sprint | <kbd>B</kbd> |
-
 ---
 
 ## Installation
