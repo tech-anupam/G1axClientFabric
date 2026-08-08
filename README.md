@@ -4,7 +4,9 @@
 
 # G1ax Client
 
-A client-side Minecraft client for Fabric 1.21.11 featuring a desktop-inspired interface, configurable modules, performance improvements, and a customizable HUD editor.
+**A premium, next-generation Minecraft client for Fabric 1.21.11 — modern desktop-grade UI, live GIF & shader wallpaper engine, 3D cosmetics & procedural particle auras, high-performance FPS boosters, and a fully draggable & resizable HUD editor.**
+
+*Zero pixelation. Zero bloat. 100% Original Codebase.*
 
 <br/>
 
@@ -12,7 +14,7 @@ A client-side Minecraft client for Fabric 1.21.11 featuring a desktop-inspired i
 [![Fabric](https://img.shields.io/badge/Fabric-0.19.3+-DBB78A?style=for-the-badge)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-21+-E76F51?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![Version](https://img.shields.io/badge/Version-0.1.0-6C63FF?style=for-the-badge)](https://github.com/tech-anupam/G1axClientFabric)
-[![Environment](https://img.shields.io/badge/Environment-Client--Side-4CC9F0?style=for-the-badge)](#installation)
+[![Client Side](https://img.shields.io/badge/Environment-Client--Side-4CC9F0?style=for-the-badge)](#installation)
 
 [![Modrinth](https://img.shields.io/badge/Modrinth-tech.anupam-1BD96A?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/user/tech.anupam)
 [![Website](https://img.shields.io/badge/Website-anupambuilds.store-FF6B6B?style=for-the-badge&logo=googlechrome&logoColor=white)](https://anupambuilds.store)
@@ -21,83 +23,133 @@ A client-side Minecraft client for Fabric 1.21.11 featuring a desktop-inspired i
 
 <br/>
 
-<img src="https://cdn.modrinth.com/data/Zq68rafb/images/9148984de7f01dcdab6216ef7ae8f628a9702a66.png" width="85%" alt="G1ax Client interface" />
+<img src="https://cdn.modrinth.com/data/Zq68rafb/images/9148984de7f01dcdab6216ef7ae8f628a9702a66.png" width="85%" alt="G1ax Client mod menu — modern floating window with module cards, category rail and live search" />
 
 <br/><br/>
 
-**[Overview](#overview) • [Modules](#modules) • [HUD Widgets](#hud-widgets) • [Screenshots](#screenshots) • [Installation](#installation) • [Building](#building-from-source) • [License](#license)**
+**[Features](#why-g1ax-client) • [Cosmetics & Auras](#3d-cosmetics--particle-auras) • [Wallpaper Engine](#live-wallpaper--shader-engine) • [Modules](#modules) • [HUD Widgets](#hud-widgets) • [Installation](#installation) • [FAQ](#faq)**
 
 </div>
 
 ---
 
-## Overview
+## Why G1ax Client?
 
-G1ax Client is a client-side Fabric mod for Minecraft 1.21.11. It provides a desktop-inspired interface with configurable gameplay modules, performance settings, and a HUD editor for positioning and resizing on-screen widgets.
+Most Minecraft clients rely on dated pixelated interfaces or heavy closed launchers. **G1ax Client** provides a **100% original, hand-built client framework** with the visual elegance of Lunar or Feather running natively as a single lightweight Fabric mod on Minecraft 1.21.11.
 
-The client runs as a standard Fabric mod and does not require a separate launcher.
+<details open>
+<summary><b>Highlights</b></summary>
 
-### Features
+- Modern Glassmorphism Design
+- Live Animated Wallpaper Engine
+- 3D Cosmetics & Aura Engine
+- 25+ Feature Modules
+- 24+ HUD Widgets
+- Performance Optimized
+- Crash-Guarded Kernel
 
-- Desktop-inspired interface
-- Client-side Fabric mod
-- 22 built-in modules
-- 24 HUD widgets
-- Draggable and resizable HUD editor
-- Profile-based configuration
-- Performance settings
-- Open source
+</details>
+
+---
+
+# 3D Cosmetics & Particle Auras
+
+<details open>
+<summary><b>Aura Presets</b></summary>
+
+- Crimson Flames
+- Inferno Burst
+- Phoenix Rise
+- Dragon Energy
+- Quantum Tesseract
+- Cyber Grid
+- Void Vortex
+- Electric Storm
+- Cherry Blossoms
+- Frost Shield
+- Celestial Halo
+- Nebula Rings
+- Blood Moon
+- Holy Light
+- Shadow Step
+
+</details>
+
+---
+
+# Live Wallpaper & Shader Engine
+
+<details open>
+<summary><b>Features & Themes</b></summary>
+
+- Animated GIF Support
+- Custom User Backgrounds
+- Aspect-Fill Auto-Scaling
+- Deep Space
+- Neon Cyber
+- Ocean Abyss
+- Sunset Fire
+- Aurora
+- Matrix Rain
+- Bloodmoon
+
+</details>
 
 ---
 
 # Modules
 
-Open the client menu using the configured keybind (default: **Delete**).
+> **Open Menu:** <kbd>`</kbd> *(configurable in Controls → Key Binds)*
 
 <details open>
-<summary><b>Combat (3)</b></summary>
+<summary><b>Combat</b></summary>
 
-- Auto Respawn
 - Hitboxes
+- Auto Respawn
 - Low Fire
+- Damage Indicator
 
 </details>
 
 <details open>
-<summary><b>Render (9)</b></summary>
+<summary><b>Render</b></summary>
 
 - Fullbright
 - Zoom
-- Crosshair
 - Freelook
+- Crosshair
 - No Hurt Cam
 - Time Changer
-- No Potion Toast
 - Nametag Hide
 - Block Outline
+- No Potion Toast
+- Item Physics
 
 </details>
 
-<details>
-<summary><b>Movement (2)</b></summary>
+<details open>
+<summary><b>Movement</b></summary>
 
 - Toggle Sprint
 - Toggle Sneak
 
 </details>
 
-<details>
-<summary><b>Utility & Performance (4)</b></summary>
+<details open>
+<summary><b>Utility & Performance</b></summary>
 
 - Performance
 - Dynamic FPS
 - Entity Culling
 - Particle Limit
+- Cape Tweaks
+- Subtitles Tweaks
+- Chat Logger
 
 </details>
 
-<details>
-<summary><b>Client (2)</b></summary>
+<details open>
+<summary><b>Client</b></summary>
 
 - Appearance
 - Interface
@@ -108,77 +160,45 @@ Open the client menu using the configured keybind (default: **Delete**).
 
 # HUD Widgets
 
-The HUD editor allows widgets to be moved and resized directly in-game.
-
 <details open>
 <summary><b>Available Widgets (24)</b></summary>
 
 - FPS
 - Clock
-- Coordinates
-- Server IP
-- Ping
+- Coordinates & Direction
+- Server IP & Ping
 - Reach Display
 - Keystrokes
-- Arrow Count
-- CPS
-- Pot Count
-- Speed
-- Totem Count
+- Crosshair & Target HUD
+- Inventory HUD & Armor Status
 - Potion Status
-- Armor Status
-- Direction Tape (Compass)
-- Biome
-- Day Count
-- Memory
-- TPS
+- Speedometer & Combo Counter
+- Arrow & Totem Count
+- TPS & Memory Bar
 - Scoreboard
-- Inventory HUD
-- Off-hand
-- Combo Counter
-- Target HUD
+- Off-hand & Pot Count
 
 </details>
 
 ---
 
-## Keybinds
+## Default Keybinds
 
 | Action | Default |
 |---------|---------|
-| Open G1ax Client | `Delete` |
-
-Module keybinds can be configured from **Options → Controls → Key Binds**.
-
----
-
-## Screenshots
-
-<div align="center">
-
-### Main Menu
-
-<img src="https://cdn.modrinth.com/data/Zq68rafb/images/2cdb96d2ee06a35b5b08ac42b55da6b8911a5456.png" width="80%" alt="G1ax Client Main Menu" />
-
-### Client Interface
-
-<img src="https://cdn.modrinth.com/data/Zq68rafb/images/9148984de7f01dcdab6216ef7ae8f628a9702a66.png" width="80%" alt="G1ax Client Interface" />
-
-### HUD Editor
-
-<img src="https://cdn.modrinth.com/data/Zq68rafb/images/0bd9237f3959230bd6e13c3fe3e519e116cfdabe.png" width="80%" alt="G1ax Client HUD Editor" />
-
-</div>
+| Open G1ax Menu | <kbd>`</kbd> |
+| Zoom | <kbd>C</kbd> |
+| Freelook | <kbd>V</kbd> |
+| Toggle Sprint | <kbd>B</kbd> |
 
 ---
 
 ## Installation
 
-1. Install **Fabric Loader** for Minecraft **1.21.11**.
-2. Install **Fabric API**.
-3. Download the latest release from **Modrinth** or **GitHub Releases**.
-4. Place the JAR file in the `.minecraft/mods` folder.
-5. Launch Minecraft and press **Delete** to open the client.
+1. Install **[Fabric Loader](https://fabricmc.net/)** (version `0.19.3` or newer) for **Minecraft 1.21.11**.
+2. Download **`g1axclientsidemod-0.1.0.jar`**.
+3. Place the `.jar` into your `.minecraft/mods` folder.
+4. Launch Minecraft, press <kbd>`</kbd> to open the G1ax Client menu!
 
 ---
 
@@ -190,15 +210,10 @@ cd G1axClientFabric
 ./gradlew build
 ```
 
-The compiled JAR is generated in:
-
-```text
-build/libs/g1ax-client-0.1.0.jar
-```
+The output JAR will be created at `build/libs/g1axclientsidemod-0.1.0.jar`.
 
 ---
 
 ## License
 
-All Rights Reserved © 2026 tech-anupam.
-````
+All Rights Reserved © 2026 **tech-anupam**.

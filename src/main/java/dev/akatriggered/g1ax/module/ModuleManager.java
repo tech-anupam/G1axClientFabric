@@ -58,26 +58,55 @@ public final class ModuleManager implements Service, ConfigSection {
 
     /** Built-in modules register here as features land. */
     private void registerBuiltins(ServiceRegistry registry) {
-        // Combat
+        // ── Combat ────────────────────────────────────────────────────────────
         register(new dev.akatriggered.g1ax.module.impl.AutoRespawnModule());
         register(new dev.akatriggered.g1ax.module.impl.HitboxesModule());
         register(new dev.akatriggered.g1ax.module.impl.LowFireModule());
 
+        // ── Movement ──────────────────────────────────────────────────────────
+        register(new dev.akatriggered.g1ax.module.impl.ToggleSprintModule());
+        register(new dev.akatriggered.g1ax.module.impl.ToggleSneakModule());
+
+        // ── Render ────────────────────────────────────────────────────────────
         register(new dev.akatriggered.g1ax.module.impl.FullbrightModule());
         register(new dev.akatriggered.g1ax.module.impl.ZoomModule());
         register(new dev.akatriggered.g1ax.module.impl.CrosshairModule());
         register(new dev.akatriggered.g1ax.module.impl.FreelookModule());
-        register(new dev.akatriggered.g1ax.module.impl.NoHurtCamModule());
+        register(new dev.akatriggered.g1ax.module.impl.BlockOutlineModule());
+        register(new dev.akatriggered.g1ax.module.impl.BlockHighlightModule());
+        register(new dev.akatriggered.g1ax.module.impl.HitColorModule());
         register(new dev.akatriggered.g1ax.module.impl.TimeChangerModule());
-        register(new dev.akatriggered.g1ax.module.impl.ToggleSprintModule());
-        register(new dev.akatriggered.g1ax.module.impl.ToggleSneakModule());
-        register(new dev.akatriggered.g1ax.module.impl.DynamicFpsModule());
-        register(new dev.akatriggered.g1ax.module.impl.PerformanceModule());
+        register(new dev.akatriggered.g1ax.module.impl.NoFogModule());
+        register(new dev.akatriggered.g1ax.module.impl.NoWeatherModule());
+        register(new dev.akatriggered.g1ax.module.impl.FovChangerModule());
+        register(new dev.akatriggered.g1ax.module.impl.MotionBlurModule());
+        register(new dev.akatriggered.g1ax.module.impl.CapeTweaksModule());
+        register(new dev.akatriggered.g1ax.module.impl.TotemParticleModule());
+        register(new dev.akatriggered.g1ax.module.impl.NoHurtCamModule());
+        register(new dev.akatriggered.g1ax.module.impl.ItemPhysicsModule());
+        register(new dev.akatriggered.g1ax.module.impl.ParticleCustomizerModule());
+        register(new dev.akatriggered.g1ax.module.impl.AuraModule());
+
+        // ── HUD ───────────────────────────────────────────────────────────────
+        // Note: Coords, CPS, ArmorStatus, PotionStatus are handled by HUD Widgets.
+        register(new dev.akatriggered.g1ax.module.impl.SubtitlesTweaksModule());
+        register(new dev.akatriggered.g1ax.module.impl.ScoreboardModule());
+        register(new dev.akatriggered.g1ax.module.impl.TabListModule());
+        register(new dev.akatriggered.g1ax.module.impl.DamageIndicatorModule());
+        register(new dev.akatriggered.g1ax.module.impl.TNTTimerModule());
+
+        // ── Utility ───────────────────────────────────────────────────────────
+        register(new dev.akatriggered.g1ax.module.impl.WaypointsModule());
+        register(new dev.akatriggered.g1ax.module.impl.ChatLoggerModule());
+        register(new dev.akatriggered.g1ax.module.impl.CustomCursorModule());
         register(new dev.akatriggered.g1ax.module.impl.ParticleLimitModule());
         register(new dev.akatriggered.g1ax.module.impl.EntityCullModule());
         register(new dev.akatriggered.g1ax.module.impl.NoPotionToastModule());
         register(new dev.akatriggered.g1ax.module.impl.NametagHideModule());
-        register(new dev.akatriggered.g1ax.module.impl.BlockOutlineModule());
+
+        // ── Client ────────────────────────────────────────────────────────────
+        register(new dev.akatriggered.g1ax.module.impl.DynamicFpsModule());
+        register(new dev.akatriggered.g1ax.module.impl.PerformanceModule());
         registry.find(dev.akatriggered.g1ax.theme.ThemeManager.class)
                 .ifPresent(themes -> register(new dev.akatriggered.g1ax.module.impl.AppearanceModule(themes)));
         register(new dev.akatriggered.g1ax.module.impl.InterfaceModule());

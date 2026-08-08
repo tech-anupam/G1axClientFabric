@@ -21,7 +21,7 @@ public abstract class HudWidget {
     private float offsetX = 10;
     private float offsetY = 10;
     private float scale = 1.0f;
-    private boolean enabled = true;
+    private boolean enabled = false;
 
     // Measured each frame by the widget itself.
     protected float width = 60;

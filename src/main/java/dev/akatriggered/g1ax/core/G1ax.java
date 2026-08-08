@@ -56,8 +56,6 @@ public final class G1ax {
      * initialised top-to-bottom, so lower entries may depend on higher ones.
      */
     private void registerServices() {
-        // event bus -> config -> themes -> animation -> render -> fonts ->
-        // input/keybinds -> modules -> UI -> HUD -> notifications -> commands.
         registry.register(dev.akatriggered.g1ax.event.EventBus.class,
                 new dev.akatriggered.g1ax.event.EventBus());
         registry.register(dev.akatriggered.g1ax.config.ConfigManager.class,
@@ -78,8 +76,14 @@ public final class G1ax {
                 new dev.akatriggered.g1ax.promo.ModrinthCatalog());
         registry.register(dev.akatriggered.g1ax.gui.GuiService.class,
                 new dev.akatriggered.g1ax.gui.GuiService());
+        registry.register(dev.akatriggered.g1ax.waypoints.WaypointsManager.class,
+                new dev.akatriggered.g1ax.waypoints.WaypointsManager());
+        registry.register(dev.akatriggered.g1ax.render.AnimatedBackgroundManager.class,
+                new dev.akatriggered.g1ax.render.AnimatedBackgroundManager());
         registry.register(dev.akatriggered.g1ax.hook.FabricBridge.class,
                 new dev.akatriggered.g1ax.hook.FabricBridge());
+        registry.register(dev.akatriggered.g1ax.cosmetics.AuraEngine.class,
+                new dev.akatriggered.g1ax.cosmetics.AuraEngine());
     }
 
     private void initServices() {

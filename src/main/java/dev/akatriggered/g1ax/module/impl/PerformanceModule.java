@@ -25,9 +25,6 @@ public final class PerformanceModule extends Module {
         telemetry.onChange(v -> apply());
         tutorial.onChange(v -> apply());
         weather.onChange(v -> apply());
-        setEnabled(true);
-        activation().snapTo(1f);
-        apply();
     }
 
     private void apply() {

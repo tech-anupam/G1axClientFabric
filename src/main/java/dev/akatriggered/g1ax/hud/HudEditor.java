@@ -110,8 +110,9 @@ public final class HudEditor extends UIRoot {
             // Render scaled widget
             if (Math.abs(scale - 1.0f) > 0.001f) {
                 draw.getMatrices().pushMatrix();
+                draw.getMatrices().translate(wx, wy);
                 draw.getMatrices().scale(scale, scale);
-                widget.render(draw, ctx.renderer(), ctx.theme(), wx / scale, wy / scale, 0f);
+                widget.render(draw, ctx.renderer(), ctx.theme(), 0, 0, 0f);
                 draw.getMatrices().popMatrix();
             } else {
                 widget.render(draw, ctx.renderer(), ctx.theme(), wx, wy, 0f);

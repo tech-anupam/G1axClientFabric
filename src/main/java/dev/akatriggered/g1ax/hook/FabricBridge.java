@@ -44,12 +44,13 @@ public final class FabricBridge implements Service {
         ClientTickEvents.END_CLIENT_TICK.register(client -> bus.post(TickEvent.INSTANCE));
 
         // Combo Counter hit tracking
-        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (world.isClient()) {
-                dev.akatriggered.g1ax.hud.widget.ComboWidget.onHitEntity();
-            }
-            return net.minecraft.util.ActionResult.PASS;
-        });
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT
+                .register((player, world, hand, entity, hitResult) -> {
+                    if (world.isClient()) {
+                        dev.akatriggered.g1ax.hud.widget.ComboWidget.onHitEntity();
+                    }
+                    return net.minecraft.util.ActionResult.PASS;
+                });
 
         // Our overlay draws above the whole vanilla HUD; this pass also
         // drives the animation clock so all UI motion is delta-timed.
@@ -60,16 +61,15 @@ public final class FabricBridge implements Service {
             bus.post(new Render2DEvent(context, tickCounter.getTickProgress(true)));
         });
 
-        WorldRenderEvents.AFTER_ENTITIES.register(context ->
-                bus.post(new Render3DEvent(context, 0f)));
+        WorldRenderEvents.AFTER_ENTITIES.register(context -> bus.post(new Render3DEvent(context.matrices(), 0f)));
 
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             if (!overlay) {
                 bus.post(new ChatEvent(message.getString()));
             }
         });
-        ClientReceiveMessageEvents.CHAT.register((message, signed, sender, params, timestamp) ->
-                bus.post(new ChatEvent(message.getString())));
+        ClientReceiveMessageEvents.CHAT
+                .register((message, signed, sender, params, timestamp) -> bus.post(new ChatEvent(message.getString())));
 
         // World load/unload derived from the world-change callback: null world
         // means we left to the menu, non-null means a (new) world is active.
@@ -83,8 +83,8 @@ public final class FabricBridge implements Service {
             }
         });
 
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
-                bus.post(new ConnectionEvent(ConnectionEvent.State.JOIN)));
+        ClientPlayConnectionEvents.JOIN
+                .register((handler, sender, client) -> bus.post(new ConnectionEvent(ConnectionEvent.State.JOIN)));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             bus.post(new ConnectionEvent(ConnectionEvent.State.DISCONNECT));
             // Reset per-server measurements so stale values don't carry over.

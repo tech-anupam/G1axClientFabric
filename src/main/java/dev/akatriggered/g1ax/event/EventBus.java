@@ -100,8 +100,11 @@ public final class EventBus implements Service {
             try {
                 handler.handle().invoke(event);
             } catch (Throwable t) {
-                LOGGER.error("Listener {} threw handling {} — skipped.",
-                        handler.owner().getClass().getName(), event.getClass().getSimpleName(), t);
+                dev.akatriggered.g1ax.core.ClientErrorHandler.handle(
+                        handler.owner().getClass().getSimpleName(),
+                        event.getClass().getSimpleName(),
+                        t
+                );
             }
         }
         return event;

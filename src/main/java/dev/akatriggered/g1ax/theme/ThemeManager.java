@@ -32,6 +32,7 @@ public final class ThemeManager implements Service, ConfigSection {
     public void init(ServiceRegistry registry) {
         register(Theme.emberDark());
         register(Theme.emberLight());
+        register(Theme.crystalClear());
         if (active == null) {
             active = themes.get("ember-dark");
         }

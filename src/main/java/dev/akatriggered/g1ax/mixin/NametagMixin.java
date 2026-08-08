@@ -14,14 +14,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Cancels player nametag rendering based on the NametagHide module settings.
- * In range mode, only hides nametags beyond the configured distance.
- * In permanent mode, hides all player nametags.
+ *
+ * <ul>
+ *   <li>Mode 0 — off (passthrough).</li>
+ *   <li>Mode 1 — range-based: hide nametags whose entity is beyond the
+ *       configured distance from the camera. Distance is computed using the
+ *       camera world position stored by {@link CameraPositionMixin} and the
+ *       entity render position exposed by {@link EntityRenderState} in the
+ *       Yarn-mapped fields {@code x}, {@code y}, {@code z}.</li>
+ *   <li>Mode 2 — permanent: hide all nametags.</li>
+ * </ul>
  *
  * NOTE (1.21.11): {@code renderLabelIfPresent} dropped its {@code Text} and
  * {@code VertexConsumerProvider}/{@code int light} parameters in favor of
- * {@code OrderedRenderCommandQueue} + {@code CameraRenderState}. We never
- * needed the label text itself for this cancel-only logic, so the new
- * signature is actually simpler to work with.
+ * {@code OrderedRenderCommandQueue} + {@code CameraRenderState}.
  */
 @Mixin(EntityRenderer.class)
 abstract class NametagMixin {
@@ -32,7 +38,7 @@ abstract class NametagMixin {
             CallbackInfo ci) {
         int mode = VisualHooks.hideNametagMode;
         if (mode == 0) {
-            return; // Module off.
+            return; // Module off — never touch vanilla rendering.
         }
 
         MinecraftClient client = MinecraftClient.getInstance();
@@ -41,25 +47,29 @@ abstract class NametagMixin {
         }
 
         if (mode == 2) {
-            // Permanent: hide all nametags.
+            // Permanent mode: suppress every nametag.
             ci.cancel();
             return;
         }
 
-        // Range mode: hide nametags beyond the configured distance.
+        // Range mode (mode == 1): hide nametags beyond the configured distance.
         if (mode == 1) {
             float maxDist = VisualHooks.hideNametagDistance;
-            // If distance is 0, hide everything (effectively permanent).
             if (maxDist <= 0f) {
+                // Distance 0 effectively means "hide all".
                 ci.cancel();
                 return;
             }
-            // Since we can't get the exact entity from the render state in
-            // all cases, we use a distance check from the render dispatch.
-            // The renderLabelIfPresent is only called when the entity is
-            // within label render distance, which is typically 64 blocks.
-            // For sub-64 hides, the mixin cancels all labels.
-            if (maxDist < 64f) {
+
+            // EntityRenderState carries the entity's world-space render position.
+            // We compare squared distances to avoid the sqrt when possible.
+            double dx = state.x - VisualHooks.cameraX;
+            double dy = state.y - VisualHooks.cameraY;
+            double dz = state.z - VisualHooks.cameraZ;
+            double distSq = dx * dx + dy * dy + dz * dz;
+            double maxDistSq = (double) maxDist * maxDist;
+
+            if (distSq > maxDistSq) {
                 ci.cancel();
             }
         }

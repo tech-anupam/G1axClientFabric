@@ -25,6 +25,51 @@ public record Color(int argb) {
         return new Color((int) v);
     }
 
+    /**
+     * Build a color from HSL. {@code h} in [0,360), {@code s} and {@code l} in
+     * [0,1].
+     * Lets theme presets share one hue and vary lightness/saturation instead of
+     * hand-picking unrelated hex strings per accent.
+     */
+    public static Color hsl(float h, float s, float l) {
+        float hh = ((h % 360f) + 360f) % 360f;
+        float c = (1f - Math.abs(2f * l - 1f)) * s;
+        float x = c * (1f - Math.abs((hh / 60f) % 2f - 1f));
+        float m = l - c / 2f;
+
+        float r, g, b;
+        if (hh < 60) {
+            r = c;
+            g = x;
+            b = 0;
+        } else if (hh < 120) {
+            r = x;
+            g = c;
+            b = 0;
+        } else if (hh < 180) {
+            r = 0;
+            g = c;
+            b = x;
+        } else if (hh < 240) {
+            r = 0;
+            g = x;
+            b = c;
+        } else if (hh < 300) {
+            r = x;
+            g = 0;
+            b = c;
+        } else {
+            r = c;
+            g = 0;
+            b = x;
+        }
+
+        return rgb(
+                Math.round((r + m) * 255f),
+                Math.round((g + m) * 255f),
+                Math.round((b + m) * 255f));
+    }
+
     public int alpha() {
         return (argb >>> 24) & 0xFF;
     }
@@ -49,6 +94,26 @@ public record Color(int argb) {
     /** Same RGB with an explicit alpha. */
     public Color withAlpha(int a) {
         return rgba(red(), green(), blue(), a);
+    }
+
+    /** Moves this color toward white by {@code amount in [0,1]}. */
+    public Color lightened(float amount) {
+        float f = clamp01(amount);
+        return rgba(
+                Math.round(red() + (255 - red()) * f),
+                Math.round(green() + (255 - green()) * f),
+                Math.round(blue() + (255 - blue()) * f),
+                alpha());
+    }
+
+    /** Moves this color toward black by {@code amount in [0,1]}. */
+    public Color darkened(float amount) {
+        float f = clamp01(amount);
+        return rgba(
+                Math.round(red() * (1f - f)),
+                Math.round(green() * (1f - f)),
+                Math.round(blue() * (1f - f)),
+                alpha());
     }
 
     /** Linear interpolation toward {@code other} in RGBA space. */

@@ -2,38 +2,53 @@ package dev.akatriggered.g1ax.hud.widget;
 
 import dev.akatriggered.g1ax.hud.HudWidget;
 import dev.akatriggered.g1ax.render.Renderer;
+import dev.akatriggered.g1ax.theme.Color;
 import dev.akatriggered.g1ax.theme.Theme;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 
-import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Clicks-per-second, tracked by polling the attack key edge each frame and
- * counting presses inside a sliding one-second window.
+ * CPS Counter HUD Widget: tracks left & right mouse clicks per second.
  */
 public final class CpsWidget extends HudWidget {
 
-    private final ArrayDeque<Long> clicks = new ArrayDeque<>();
-    private boolean wasDown;
+    private static final float W = 95f;
+    private static final float H = 22f;
+
+    private static final List<Long> leftClicks = new ArrayList<>();
+    private static final List<Long> rightClicks = new ArrayList<>();
+
+    public static void recordLeftClick() {
+        leftClicks.add(System.currentTimeMillis());
+    }
+
+    public static void recordRightClick() {
+        rightClicks.add(System.currentTimeMillis());
+    }
 
     public CpsWidget() {
-        super("cps", "CPS");
-        defaultPlacement(Anchor.BOTTOM_LEFT, 10, 10);
+        super("cps", "CPS Display");
+        defaultPlacement(Anchor.TOP_LEFT, 10, 40);
+        setEnabled(false);
     }
 
     @Override
     public void render(DrawContext draw, Renderer renderer, Theme theme,
                        float x, float y, float tickDelta) {
-        boolean down = MinecraftClient.getInstance().options.attackKey.isPressed();
+        measured(W, H);
+
         long now = System.currentTimeMillis();
-        if (down && !wasDown) {
-            clicks.addLast(now);
-        }
-        wasDown = down;
-        while (!clicks.isEmpty() && now - clicks.peekFirst() > 1000) {
-            clicks.removeFirst();
-        }
-        WidgetChrome.pill(draw, renderer, theme, this, x, y, "CPS", String.valueOf(clicks.size()));
+        leftClicks.removeIf(time -> now - time > 1000);
+        rightClicks.removeIf(time -> now - time > 1000);
+
+        String text = leftClicks.size() + " | " + rightClicks.size() + " CPS";
+
+        renderer.roundedRect(draw, x, y, W, H, 5f, Color.rgba(14, 18, 28, 160));
+        renderer.roundedOutline(draw, x, y, W, H, 5f, 1f, Color.rgba(255, 255, 255, 30));
+
+        float tw = renderer.textWidth(text);
+        renderer.text(draw, text, x + (W - tw) / 2f, y + (H - renderer.textHeight()) / 2f, Color.rgb(255, 255, 255));
     }
 }

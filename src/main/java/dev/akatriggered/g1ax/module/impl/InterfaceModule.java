@@ -21,9 +21,6 @@ public final class InterfaceModule extends Module {
         super("Interface", "How much of the game UI G1ax restyles", Category.CLIENT);
         backdrops.onChange(v -> apply());
         hideChunkMap.onChange(v -> apply());
-        setEnabled(true);
-        activation().snapTo(1f);
-        apply();
     }
 
     private void apply() {

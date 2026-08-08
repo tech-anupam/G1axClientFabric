@@ -1,61 +1,61 @@
 package dev.akatriggered.g1ax.module.impl;
 
+import dev.akatriggered.g1ax.hook.VisualHooks;
 import dev.akatriggered.g1ax.module.Category;
 import dev.akatriggered.g1ax.module.Module;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.render.entity.EntityRenderManager;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 
 /**
- * Hitboxes module: toggles entity hitboxes (F3+B) to clearly see player
- * and mob bounding boxes during PvP. Uses safe reflection so it works across
- * all Fabric/Yarn versions with zero compile errors.
+ * Hitboxes module: toggles entity hitboxes (F3+B equivalent) to clearly see
+ * player and mob bounding boxes during PvP.
  */
 public final class HitboxesModule extends Module {
+
+    private static Field hitboxField = null;
+    private static boolean fieldSearched = false;
 
     public HitboxesModule() {
         super("Hitboxes", "Show entity bounding box outlines for PvP", Category.COMBAT);
     }
 
     private void apply() {
+        VisualHooks.showHitboxes = isEnabled();
+
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client == null || client.options == null) {
+        if (client == null || client.getEntityRenderDispatcher() == null)
             return;
-        }
-        boolean enabled = isEnabled();
 
-        // 1. Try options field
-        try {
-            Field field = client.options.getClass().getDeclaredField("debugHitboxes");
-            field.setAccessible(true);
-            field.setBoolean(client.options, enabled);
-            return;
-        } catch (Throwable ignored) {
-        }
+        EntityRenderManager manager = client.getEntityRenderDispatcher();
+        setHitboxField(manager, isEnabled());
+    }
 
-        // 2. Try EntityRenderManager method or field
-        try {
-            Object dispatcher = client.getEntityRenderManager();
-            if (dispatcher != null) {
-                for (Method m : dispatcher.getClass().getDeclaredMethods()) {
-                    if (m.getParameterCount() == 1 && m.getParameterTypes()[0] == boolean.class
-                            && m.getName().toLowerCase().contains("hitbox")) {
-                        m.setAccessible(true);
-                        m.invoke(dispatcher, enabled);
-                        return;
-                    }
-                }
-                for (Field f : dispatcher.getClass().getDeclaredFields()) {
-                    if (f.getType() == boolean.class && f.getName().toLowerCase().contains("hitbox")) {
-                        f.setAccessible(true);
-                        f.setBoolean(dispatcher, enabled);
-                        return;
-                    }
+    private static void setHitboxField(EntityRenderManager manager, boolean enabled) {
+        if (!fieldSearched) {
+            fieldSearched = true;
+            for (Field f : EntityRenderManager.class.getDeclaredFields()) {
+                if (f.getType() == boolean.class) {
+                    f.setAccessible(true);
+                    hitboxField = f;
+                    break;
                 }
             }
-        } catch (Throwable ignored) {
         }
+
+        if (hitboxField != null) {
+            try {
+                hitboxField.setBoolean(manager, enabled);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    @Override
+    public void setEnabled(boolean enabled) {
+        super.setEnabled(enabled);
+        apply();
     }
 
     @Override

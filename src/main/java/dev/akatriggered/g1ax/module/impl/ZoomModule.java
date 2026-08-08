@@ -4,7 +4,6 @@ import dev.akatriggered.g1ax.event.Listen;
 import dev.akatriggered.g1ax.event.Priority;
 import dev.akatriggered.g1ax.event.events.KeyboardEvent;
 import dev.akatriggered.g1ax.event.events.MouseEvent;
-import dev.akatriggered.g1ax.event.events.TickEvent;
 import dev.akatriggered.g1ax.hook.VisualHooks;
 import dev.akatriggered.g1ax.module.Category;
 import dev.akatriggered.g1ax.module.Module;
@@ -15,8 +14,14 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * Zoom (OptiFine-style): hold the zoom key to magnify; scroll adjusts the
- * level while held. Smoothly interpolated so the FOV glides instead of
- * snapping. Optionally reduces mouse sensitivity for cinematic zoom.
+ * level while held.
+ *
+ * <p>The FOV interpolation is handled <em>per render frame</em> inside
+ * {@link dev.akatriggered.g1ax.mixin.ZoomMixin} rather than in a TickEvent,
+ * so the zoom glides at full frame rate instead of 20 Hz steps.</p>
+ *
+ * <p>This module only sets the target values in {@link VisualHooks}; the
+ * ZoomMixin applies them smoothly each frame.</p>
  */
 public final class ZoomModule extends Module {
 
@@ -35,12 +40,12 @@ public final class ZoomModule extends Module {
 
     private boolean holding;
     private float targetLevel;
-    private float currentLevel = 1f;
 
     public ZoomModule() {
         super("Zoom", "Hold a key to zoom your view", Category.RENDER);
-        setEnabled(true);
-        activation().snapTo(1f);
+        // Keep VisualHooks in sync whenever settings change.
+        smoothZoom.onChange(on -> VisualHooks.zoomSmooth = on);
+        smoothSpeed.onChange(s -> VisualHooks.zoomSmoothSpeed = s);
     }
 
     @Listen(priority = Priority.HIGH)
@@ -51,15 +56,9 @@ public final class ZoomModule extends Module {
         if (event.action() == KeyboardEvent.Action.PRESS) {
             holding = true;
             targetLevel = strength.get();
-            if (!smoothZoom.get()) {
-                currentLevel = targetLevel;
-            }
         } else if (event.action() == KeyboardEvent.Action.RELEASE) {
             holding = false;
             targetLevel = 1f;
-            if (!smoothZoom.get()) {
-                currentLevel = 1f;
-            }
         }
         apply();
     }
@@ -68,31 +67,17 @@ public final class ZoomModule extends Module {
     public void onScroll(MouseEvent event) {
         if (holding && scrollAdjust.get() && event.action() == MouseEvent.Action.SCROLL) {
             targetLevel = Math.max(1.5f, Math.min(20f, targetLevel + (float) event.scrollDelta()));
-            if (!smoothZoom.get()) {
-                currentLevel = targetLevel;
-            }
             apply();
             event.cancel(); // don't switch hotbar slot while zooming
         }
     }
 
-    @Listen
-    public void onTick(TickEvent event) {
-        if (smoothZoom.get()) {
-            float target = holding ? targetLevel : 1f;
-            float speed = smoothSpeed.get();
-            currentLevel += (target - currentLevel) * speed;
-            // Snap when close enough to prevent perpetual drift.
-            if (Math.abs(currentLevel - target) < 0.01f) {
-                currentLevel = target;
-            }
-            apply();
-        }
-    }
-
     private void apply() {
-        float level = currentLevel;
+        float level = holding ? targetLevel : 1f;
+        // ZoomMixin reads this as the *target* and lerps toward it per frame.
         VisualHooks.zoomFactor = level > 1f ? 1f / level : 1f;
+        VisualHooks.zoomSmooth = smoothZoom.get();
+        VisualHooks.zoomSmoothSpeed = smoothSpeed.get();
         // Reduce sensitivity proportionally to zoom level for cinematic feel.
         if (cinematicCamera.get() && level > 1f) {
             VisualHooks.zoomSensitivity = 1f / level;
@@ -104,9 +89,9 @@ public final class ZoomModule extends Module {
     @Override
     protected void onDisable() {
         holding = false;
-        currentLevel = 1f;
         targetLevel = 1f;
         VisualHooks.zoomFactor = 1f;
         VisualHooks.zoomSensitivity = 1f;
+        VisualHooks.zoomSmooth = true;
     }
 }

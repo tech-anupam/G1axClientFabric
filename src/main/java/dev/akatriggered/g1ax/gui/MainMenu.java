@@ -30,7 +30,10 @@ import java.util.List;
 public final class MainMenu extends UIRoot {
 
     private final ModrinthCatalog catalog;
-    private final AnimatedValue entrance = new AnimatedValue(0f);
+    private final AnimatedValue entrance  = new AnimatedValue(0f);
+    private final AnimatedValue presetFade = new AnimatedValue(1f); // cross-fade on preset switch
+    private String lastPresetName = "";
+    private float presetLabelTimer = 0f;
 
     /** Deterministic pseudo-random ambient particles (seeded, no RNG per frame). */
     private static final int PARTICLES = 48;
@@ -39,6 +42,13 @@ public final class MainMenu extends UIRoot {
         super("G1ax Home", renderer, themes, animations);
         this.catalog = catalog;
         entrance.animateTo(1f, 0.6f, Easing.CUBIC_OUT);
+
+        dev.akatriggered.g1ax.render.AnimatedBackgroundManager bgManager = dev.akatriggered.g1ax.core.G1ax.get() != null
+                ? dev.akatriggered.g1ax.core.G1ax.get().services().find(dev.akatriggered.g1ax.render.AnimatedBackgroundManager.class).orElse(null)
+                : null;
+        if (bgManager != null) {
+            bgManager.setPreset(dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset.LANTERN_GIF);
+        }
     }
 
     public MainMenu(Renderer renderer, ThemeManager themes, AnimationEngine animations) {
@@ -85,22 +95,49 @@ public final class MainMenu extends UIRoot {
     @Override
     protected void renderBackdrop(UIContext ctx, DrawContext draw) {
         entrance.update(lastDt);
+        presetFade.update(lastDt);
         float in = entrance.get();
 
-        // Deep night gradient.
-        ctx.renderer().gradientV(draw, 0, 0, width, height,
-                ctx.theme().color("surface.overlay"), ctx.theme().color("surface.base"));
+        // Animated Background Manager
+        boolean videoRendered = false;
+        var bgManager = dev.akatriggered.g1ax.core.G1ax.get() != null
+                ? dev.akatriggered.g1ax.core.G1ax.get().services().get(dev.akatriggered.g1ax.render.AnimatedBackgroundManager.class)
+                : null;
+        if (bgManager != null) {
+            videoRendered = bgManager.renderBackground(draw, (int) width, (int) height, lastDt);
 
-        // Slow ambient dust: position derived from a seeded hash + time.
-        double t = System.nanoTime() / 1_000_000_000.0;
-        Color dust = ctx.theme().color("text.secondary");
-        for (int i = 0; i < PARTICLES; i++) {
-            float seed = i * 127.31f;
-            float px = frac(seed * 0.731f + (float) t * (0.006f + (i % 5) * 0.002f)) * width;
-            float py = frac(seed * 0.377f + (float) t * (0.010f + (i % 3) * 0.003f)) * height;
-            float size = 1f + (i % 3) * 0.5f;
-            float twinkle = 0.25f + 0.2f * (float) Math.sin(t * 0.8 + seed);
-            ctx.renderer().circle(draw, px, py, size, dust.fade(twinkle * in));
+            // Update cross-fade animation when preset changes
+            String curPreset = bgManager.getPreset().name();
+            if (!curPreset.equals(lastPresetName) && !lastPresetName.isEmpty()) {
+                presetFade.snapTo(0f);
+                presetFade.animateTo(1f, 0.45f, Easing.CUBIC_OUT);
+            }
+            lastPresetName = curPreset;
+        }
+
+        if (!videoRendered) {
+            ctx.renderer().gradientV(draw, 0, 0, width, height,
+                    ctx.theme().color("surface.overlay"), ctx.theme().color("surface.base"));
+        }
+
+        // Slow ambient dust: position derived from a seeded hash + time (procedural presets only).
+        boolean isProcedural = bgManager == null ||
+                bgManager.getPreset() == dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset.DEEP_SPACE ||
+                bgManager.getPreset() == dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset.NEON_CYBER ||
+                bgManager.getPreset() == dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset.OCEAN_ABYSS ||
+                bgManager.getPreset() == dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset.SUNSET_FIRE;
+
+        if (isProcedural) {
+            double t = System.nanoTime() / 1_000_000_000.0;
+            Color dust = ctx.theme().color("text.secondary");
+            for (int i = 0; i < PARTICLES; i++) {
+                float seed = i * 127.31f;
+                float px = frac(seed * 0.731f + (float) t * (0.006f + (i % 5) * 0.002f)) * width;
+                float py = frac(seed * 0.377f + (float) t * (0.010f + (i % 3) * 0.003f)) * height;
+                float size = 1f + (i % 3) * 0.5f;
+                float twinkle = 0.25f + 0.2f * (float) Math.sin(t * 0.8 + seed);
+                ctx.renderer().circle(draw, px, py, size, dust.fade(twinkle * in));
+            }
         }
 
         // Wordmark block, scaled with the layout so it never collides.
@@ -200,7 +237,7 @@ public final class MainMenu extends UIRoot {
             y += btnH + btnGap;
         }
 
-        // Corner strips, like a real client build stamp.
+        // Corner version strip
         UIComponent strip = new UIComponent() {
             @Override
             protected void renderSelf(UIContext ctx, DrawContext draw) {
@@ -211,8 +248,90 @@ public final class MainMenu extends UIRoot {
                         height - 16, ctx.theme().color("text.disabled"));
             }
         };
-        strip.setBounds(0, 0, 0, 0); // draws directly; no hit area
+        strip.setBounds(0, 0, 0, 0);
         root().addChild(strip);
+
+        // ── Top-Right Square Theme Switcher Button ────────────────────────────
+        var bgManager = dev.akatriggered.g1ax.core.G1ax.get() != null
+                ? dev.akatriggered.g1ax.core.G1ax.get().services()
+                        .get(dev.akatriggered.g1ax.render.AnimatedBackgroundManager.class)
+                : null;
+
+        if (bgManager != null) {
+            float size = 24f;
+            float btnX = width - size - 12f;
+            float btnY = 12f;
+
+            final var manager = bgManager;
+            final dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset[] presets =
+                    dev.akatriggered.g1ax.render.AnimatedBackgroundManager.Preset.values();
+
+            UIComponent themeBtn = new UIComponent() {
+                @Override
+                protected void renderSelf(UIContext ctx, DrawContext draw) {
+                    Color accent = ctx.theme().color("accent.primary");
+                    float hov = hover.get();
+
+                    // Square glass button with rounded corners
+                    Color bg = Color.rgba(14, 18, 28, (int) (150 + hov * 40));
+                    ctx.renderer().roundedRect(draw, x, y, width, height, 6f, bg);
+                    ctx.renderer().roundedOutline(draw, x, y, width, height, 6f, 1f,
+                            Color.rgba(255, 255, 255, (int) (25 + hov * 30)).lerp(accent, hov * 0.4f));
+
+                    // Palette / Theme Icon: 4 colored quadrant dots
+                    float cx = x + width / 2f;
+                    float cy = y + height / 2f;
+                    Color c1 = Color.hex("#6366F1"); // Indigo
+                    Color c2 = Color.hex("#8B5CF6"); // Purple
+                    Color c3 = Color.hex("#06B6D4"); // Cyan
+                    Color c4 = Color.hex("#F59E0B"); // Amber
+
+                    ctx.renderer().circle(draw, cx - 3.5f, cy - 3.5f, 2f, c1);
+                    ctx.renderer().circle(draw, cx + 3.5f, cy - 3.5f, 2f, c2);
+                    ctx.renderer().circle(draw, cx - 3.5f, cy + 3.5f, 2f, c3);
+                    ctx.renderer().circle(draw, cx + 3.5f, cy + 3.5f, 2f, c4);
+
+                    // Hover Tooltip / Theme Name Badge
+                    if (hov > 0.01f) {
+                        String name = manager.getPreset().displayName;
+                        String tooltip = "Theme: " + name;
+                        float tw = ctx.renderer().textWidth(tooltip);
+                        float tipW = tw + 12f;
+                        float tipH = 18f;
+                        float tipX = x - tipW - 6f;
+                        float tipY = y + (height - tipH) / 2f;
+
+                        ctx.renderer().roundedRect(draw, tipX, tipY, tipW, tipH, 4f, Color.rgba(10, 13, 20, (int) (210 * hov)));
+                        ctx.renderer().roundedOutline(draw, tipX, tipY, tipW, tipH, 4f, 1f, Color.rgba(255, 255, 255, (int) (35 * hov)));
+                        ctx.renderer().text(draw, tooltip, tipX + 6f, tipY + (tipH - ctx.renderer().textHeight()) / 2f,
+                                ctx.theme().color("text.primary").fade(hov));
+                    }
+                }
+
+                @Override
+                protected boolean onClick(UIContext ctx, double mx, double my, int button) {
+                    int cur = manager.getPreset().ordinal();
+                    cur = (cur + 1) % presets.length;
+                    manager.setPreset(presets[cur]);
+                    return true;
+                }
+            };
+            themeBtn.setBounds(btnX, btnY, size, size);
+            root().addChild(themeBtn);
+        }
+    }
+
+    /** Converts DEEP_SPACE → "Deep Space" for display. */
+    private static String formatPresetName(String enumName) {
+        StringBuilder sb = new StringBuilder();
+        for (String word : enumName.split("_")) {
+            if (!word.isEmpty()) {
+                if (sb.length() > 0) sb.append(' ');
+                sb.append(Character.toUpperCase(word.charAt(0)));
+                sb.append(word.substring(1).toLowerCase());
+            }
+        }
+        return sb.toString();
     }
 
     private void navigate(MinecraftClient client, String action) {

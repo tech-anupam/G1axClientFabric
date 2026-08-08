@@ -15,6 +15,12 @@ public final class VisualHooks {
     /** FOV multiplier applied by the Zoom module; 1 = no zoom. */
     public static volatile float zoomFactor = 1f;
 
+    /** Whether the zoom module should smoothly interpolate the FOV. */
+    public static volatile boolean zoomSmooth = true;
+
+    /** Speed of the smooth zoom interpolation (used in ZoomMixin per-frame lerp). */
+    public static volatile float zoomSmoothSpeed = 0.15f;
+
     /** Mouse sensitivity multiplier while zooming; 1 = normal. */
     public static volatile float zoomSensitivity = 1f;
 
@@ -39,9 +45,20 @@ public final class VisualHooks {
     public static volatile int blockOutlineColor = 0xFFFFFFFF; // White default
     public static volatile float blockOutlineThickness = 2.0f;
 
+    // --- Hit Color module ----------------------------------------------------
+    public static volatile boolean customHitColor = false;
+    public static volatile int hitColorOverride = 0xFFEF4444;
+
+    // --- Freelook module ----------------------------------------------------
+    public static volatile boolean freelookActive = false;
+    public static volatile float freelookYaw = 0f;
+    public static volatile float freelookPitch = 0f;
+
     // --- Combat modules ----------------------------------------------------
 
     public static volatile boolean lowFire = false;
+    public static volatile float lowFireOffset = 0.45f;
+    public static volatile boolean hideFire = false;
     public static volatile boolean showHitboxes = false;
     public static volatile boolean armorDurabilityAlert = true;
 
@@ -115,4 +132,15 @@ public final class VisualHooks {
 
     /** The keep-alive ID we're currently measuring. */
     public static volatile long keepAliveId = -1;
+
+    // --- Camera position (written by CameraPositionMixin each frame) --------
+
+    /** Camera world X at the start of the most recent render frame. */
+    public static volatile double cameraX = 0;
+
+    /** Camera world Y at the start of the most recent render frame. */
+    public static volatile double cameraY = 0;
+
+    /** Camera world Z at the start of the most recent render frame. */
+    public static volatile double cameraZ = 0;
 }

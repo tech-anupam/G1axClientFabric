@@ -65,6 +65,12 @@ public final class HudManager implements Service, ConfigSection {
         register(new dev.akatriggered.g1ax.hud.widget.OffhandWidget());
         register(new dev.akatriggered.g1ax.hud.widget.ComboWidget());
         register(new dev.akatriggered.g1ax.hud.widget.TargetHudWidget());
+        // New widgets
+        register(new dev.akatriggered.g1ax.hud.widget.DirectionWidget());
+        register(new dev.akatriggered.g1ax.hud.widget.ChunkWidget());
+        register(new dev.akatriggered.g1ax.hud.widget.LightLevelWidget());
+        register(new dev.akatriggered.g1ax.hud.widget.SaturationWidget());
+        register(new dev.akatriggered.g1ax.hud.widget.GamemodeWidget());
 
         registry.get(EventBus.class).subscribe(this);
         registry.find(ConfigManager.class).ifPresent(config -> config.attach(this));
@@ -104,12 +110,61 @@ public final class HudManager implements Service, ConfigSection {
             try {
                 float rx = widget.resolveX(sw);
                 float ry = widget.resolveY(sh);
-                widget.render(draw, renderer, themes.active(), rx, ry, event.tickDelta());
+                float scale = widget.scale();
+                if (Math.abs(scale - 1.0f) > 0.001f) {
+                    draw.getMatrices().pushMatrix();
+                    draw.getMatrices().translate(rx, ry);
+                    draw.getMatrices().scale(scale, scale);
+                    widget.render(draw, renderer, themes.active(), 0, 0, event.tickDelta());
+                    draw.getMatrices().popMatrix();
+                } else {
+                    widget.render(draw, renderer, themes.active(), rx, ry, event.tickDelta());
+                }
             } catch (Throwable t) {
                 widget.setEnabled(false);
-                org.slf4j.LoggerFactory.getLogger("G1ax/HUD")
-                        .error("Widget '{}' threw during render — disabled.", widget.id(), t);
+                dev.akatriggered.g1ax.core.ClientErrorHandler.handle("HUD Widget (" + widget.id() + ")", "render", t);
             }
+        }
+
+        renderToasts(draw, sw, sh);
+    }
+
+    private void renderToasts(DrawContext draw, float sw, float sh) {
+        var toasts = dev.akatriggered.g1ax.core.ClientErrorHandler.getActiveToasts();
+        if (toasts.isEmpty() || renderer == null) return;
+
+        float toastW = 210f;
+        float toastH = 42f;
+        float startX = sw - toastW - 12f;
+        float startY = 12f;
+
+        long now = System.currentTimeMillis();
+
+        for (int i = 0; i < toasts.size(); i++) {
+            var toast = toasts.get(i);
+            float ty = startY + i * (toastH + 6f);
+            float ageSec = (now - toast.createdAt()) / 1000f;
+
+            float alpha = 1.0f;
+            if (ageSec < 0.25f) {
+                alpha = ageSec / 0.25f; // Fade in
+            } else if (ageSec > 3.2f) {
+                alpha = Math.max(0f, (3.8f - ageSec) / 0.6f); // Fade out
+            }
+            if (alpha <= 0f) continue;
+
+            dev.akatriggered.g1ax.theme.Color bg = dev.akatriggered.g1ax.theme.Color.rgba(18, 22, 32, (int) (220 * alpha));
+            dev.akatriggered.g1ax.theme.Color border = toast.accentColor().fade(0.6f * alpha);
+
+            renderer.roundedRect(draw, startX, ty, toastW, toastH, 6f, bg);
+            renderer.roundedOutline(draw, startX, ty, toastW, toastH, 6f, 1f, border);
+
+            // Left accent bar
+            renderer.roundedRect(draw, startX + 3f, ty + 4f, 3f, toastH - 8f, 1.5f, toast.accentColor().fade(alpha));
+
+            // Title & message text
+            renderer.text(draw, toast.title(), startX + 12f, ty + 8f, toast.accentColor().fade(alpha));
+            renderer.text(draw, toast.message(), startX + 12f, ty + 22f, dev.akatriggered.g1ax.theme.Color.rgba(220, 225, 235, (int) (200 * alpha)));
         }
     }
 

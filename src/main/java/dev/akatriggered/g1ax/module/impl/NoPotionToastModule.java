@@ -17,9 +17,6 @@ public final class NoPotionToastModule extends Module {
     public NoPotionToastModule() {
         super("No Potion Toast", "Hide status-effect toast popups & HUD icons", Category.RENDER);
         hideAll.onChange(v -> apply());
-        setEnabled(true);
-        activation().snapTo(1f);
-        apply();
     }
 
     private void apply() {
